@@ -1,6 +1,7 @@
 "use client";
 import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
+import { trackWhatsAppHandoff } from "../analytics-client";
 import { ArrowUpRight } from "lucide-react";
 export default function RequestForm({kind}:{kind:"estimate"|"contact"}){
  const [channel,setChannel]=useState<"whatsapp"|"email">("whatsapp");
@@ -48,6 +49,8 @@ export default function RequestForm({kind}:{kind:"estimate"|"contact"}){
   return;
  }
  if(kind==="estimate")lines.push("I will attach damage photos in this chat.");
+ // A validated handoff is only contact intent. WhatsApp does not report delivery back to this website.
+ trackWhatsAppHandoff();
  window.location.assign("https://wa.me/14167868958?text="+encodeURIComponent(lines.join("\n")));
  }
  return <form ref={formRef} noValidate className="form-panel" onSubmit={submit} onChange={()=>{setError("");if(attempted)validateFields()}} aria-label={kind==="estimate"?"Auto body repair estimate request":"Contact Auto Maven"}>
