@@ -10,7 +10,7 @@
 - Optional consent-based contact_intent events for phone, email, WhatsApp and estimate links; no form values, VINs, message text or link queries are included.
 
 ## Facts requiring owner confirmation
-582 Rivermede Rd, Vaughan, ON L4K 2H5 remains labelled Corporate Office — By Appointment Only. Do not publish it as an AutoRepair/drop-off location until the owner confirms it. Confirm unit number, customer access, opening hours and the operating legal entity (AUTO MAVEN INC. versus AUTO BODYSHOP MAVEN INC.) before changing those claims. No hours, ratings, credentials, insurer relationships, warranty, turnaround, prices or repair-location coordinates were invented.
+The owner confirmed on December 22, 2026 that 582 Rivermede Rd, Vaughan, ON L4K 2H5 accepts vehicles for repair. Customer-facing copy and AutoRepair structured data reflect this. Unit number, opening hours and the operating legal entity remain unconfirmed; do not invent them. No hours, ratings, credentials, insurer relationships, warranty, turnaround, prices or repair-location coordinates were invented.
 
 ## External setup still required
 1. Verify www.automaven.ca in Google Search Console and Bing Webmaster Tools. Submit https://www.automaven.ca/sitemap.xml and inspect the home, body, paint, contact and estimate URLs. Verification code fields exist in app/site-config.ts but are blank; do not claim account verification or sitemap submission is complete.
