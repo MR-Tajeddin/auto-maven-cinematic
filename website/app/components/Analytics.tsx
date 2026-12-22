@@ -22,6 +22,23 @@ export default function Analytics({measurementId}:{measurementId:string}){
   }
   window.gtag?.("event","page_view",{page_location:window.location.origin+pathname,page_title:document.title,send_to:measurementId});
  },[valid,choice,pathname,measurementId]);
+ // Count contact intent only after analytics consent. Never send form values or link queries.
+ useEffect(()=>{
+  if(!valid||choice!=="yes")return;
+  const onClick=(event:MouseEvent)=>{
+   const target=event.target instanceof Element?event.target.closest("a"):null;
+   if(!target)return;
+   const href=target.getAttribute("href")||"";
+   let channel="";
+   if(href.startsWith("tel:"))channel="phone";
+   else if(href.startsWith("mailto:"))channel="email";
+   else if(href.startsWith("https://wa.me/14167868958"))channel="whatsapp";
+   else if(href==="/estimate")channel="estimate_form";
+   if(channel)window.gtag?.("event","contact_intent",{contact_channel:channel,page_path:pathname,send_to:measurementId});
+  };
+  document.addEventListener("click",onClick);
+  return()=>document.removeEventListener("click",onClick);
+ },[valid,choice,pathname,measurementId]);
  function choose(value:string){
   try{localStorage.setItem("automaven-analytics",value)}catch{}
   if(value==="no"){

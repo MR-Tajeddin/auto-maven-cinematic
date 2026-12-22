@@ -7,13 +7,16 @@ import "./globals.css";
 export const metadata: Metadata = {
  metadataBase: new URL(siteConfig.origin),
  verification: siteConfig.googleSearchConsoleVerification ? {google:siteConfig.googleSearchConsoleVerification} : undefined,
- title: {default:"AUTO MAVEN | Auto Body & Paint — Coming Soon in Ontario",template:"%s | AUTO MAVEN"},
- description:"AUTO MAVEN INC. is preparing to launch auto body repair, collision repair and painting services in Ontario. Request a preliminary estimate and send vehicle damage photos through WhatsApp.",
- openGraph:{title:"AUTO MAVEN — Auto Body & Paint",description:"From Accident to Repair — We Handle It All. Ontario auto body and paint facility coming soon.",images:[{url:"/images/auto-maven-logo.jpg",width:1254,height:1254}],type:"website",locale:"en_CA"},
- robots:{index:true,follow:true},
+ title: {default:"AUTO MAVEN | Auto Body Repair & Paint in Ontario",template:"%s | AUTO MAVEN"},
+ description:"AUTO MAVEN provides auto body repair, collision repair and automotive painting in Ontario. Request an estimate for your vehicle.",
+ openGraph:{title:"AUTO MAVEN — Auto Body & Paint",description:"Auto body repair, collision repair and automotive painting. From Accident to Repair — We Handle It All.",images:[{url:"/images/auto-maven-logo.jpg",width:1254,height:1254}],type:"website",locale:"en_CA"},
+ robots:{index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large"}},
  icons:{icon:"/images/auto-maven-logo.jpg",apple:"/images/auto-maven-logo.jpg"},
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
- const organization={"@context":"https://schema.org","@type":"Organization",name:"AUTO MAVEN INC.",url:"https://automaven.ca",logo:"https://www.automaven.ca/images/auto-maven-logo.jpg",telephone:"+1-416-786-8958",email:"info@automaven.ca",description:"Ontario-based automotive company preparing to launch auto body and paint services. Repair facility coming soon. Corporate office by appointment only.",address:{"@type":"PostalAddress",streetAddress:"582 Rivermede Rd",addressLocality:"Vaughan",addressRegion:"ON",postalCode:"L4K 2H5",addressCountry:"CA"}};
+ const organization={"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":siteConfig.origin+"/#organization",name:"AUTO MAVEN",url:siteConfig.origin,logo:siteConfig.origin+"/images/auto-maven-logo.jpg",telephone:"+1-416-786-8958",email:"info@automaven.ca",description:"Auto body repair, collision repair and automotive painting in Ontario. Contact us for an estimate and confirm the assessment location before visiting.",address:{"@type":"PostalAddress",name:"Corporate Office — By Appointment Only",streetAddress:"582 Rivermede Rd",addressLocality:"Vaughan",addressRegion:"ON",postalCode:"L4K 2H5",addressCountry:"CA"}},
+ {"@type":"WebSite","@id":siteConfig.origin+"/#website",url:siteConfig.origin,name:"AUTO MAVEN",inLanguage:"en-CA",publisher:{"@id":siteConfig.origin+"/#organization"}}
+ ]};
  return <html lang="en"><body><Header/><main id="main">{children}</main><Footer/><Analytics measurementId={siteConfig.googleAnalyticsId}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization)}}/></body></html>
 }

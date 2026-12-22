@@ -85,6 +85,6 @@ export default function RequestForm({kind}:{kind:"estimate"|"contact"}){
   </div>}
   <button type="submit" className="button gold form-submit" disabled={busy||lookupBusy}>{busy?"Sending…":channel==="email"?"Open my email app":"Continue in WhatsApp"} <ArrowUpRight size={18}/></button>{channel==="whatsapp"&&<p className="form-note">This opens a prepared message. Review it, attach photos if needed, and press Send in WhatsApp to contact us.</p>}
   {channel==="email"&&emailOpened&&<div className="upload-tip" role="status"><strong>Your request has not been sent yet.</strong><p>Attach your photos and press Send in your email app. If no app opened, open your email manually and send your details and photos to <a href="mailto:info@automaven.ca">info@automaven.ca</a>. Your form details remain here.</p></div>}
-  <p className="form-note">Auto Body & Paint Shop — Coming Soon. {kind==="estimate"?"Online estimates are preliminary and may change following an in-person inspection. ":""}Sending an inquiry does not confirm a repair appointment.</p>
+  <p className="form-note">Auto Body & Paint Services. {kind==="estimate"?"Online estimates are preliminary and may change following an in-person inspection. ":""}Sending an inquiry does not confirm a repair appointment.</p>
  </form>;
 }

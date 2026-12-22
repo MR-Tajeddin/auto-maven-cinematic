@@ -24,7 +24,7 @@ const examples=[
 export function Showcase(){
  const [active,setActive]=useState(0);
  const ex=examples[active];
- return <div className="showcase"><div><Comparison image={ex.image} title={ex.title}/></div><div className="showcase-sidebar"><span className="eyebrow">ENVISION THE POSSIBILITIES</span>{examples.map((x,i)=><button className={"showcase-tab "+(active===i?"selected":"")} key={x.id} onClick={()=>setActive(i)} aria-pressed={active===i}><span>{x.n}</span><div><h3>{x.title}</h3>{active===i&&<p>{x.text}</p>}</div><ArrowUpRight size={18}/></button>)}<p className="small-print">A preview of the work we’re preparing to offer. Actual results depend on the vehicle, damage and agreed repair scope.</p><Link className="text-link" href="/estimate">What does your vehicle need? <ArrowUpRight size={17}/></Link></div></div>
+ return <div className="showcase"><div><Comparison image={ex.image} title={ex.title}/></div><div className="showcase-sidebar"><span className="eyebrow">ENVISION THE POSSIBILITIES</span>{examples.map((x,i)=><button className={"showcase-tab "+(active===i?"selected":"")} key={x.id} onClick={()=>setActive(i)} aria-pressed={active===i}><span>{x.n}</span><div><h3>{x.title}</h3>{active===i&&<p>{x.text}</p>}</div><ArrowUpRight size={18}/></button>)}<p className="small-print">Illustrative examples of body and paint repair. Actual results depend on the vehicle, damage and agreed repair scope.</p><Link className="text-link" href="/estimate">What does your vehicle need? <ArrowUpRight size={17}/></Link></div></div>
 }
 export function Gallery(){
  const [filter,setFilter]=useState("All examples");
