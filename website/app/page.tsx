@@ -2,7 +2,7 @@ import { pageMetadata } from "./seo";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Phone, ShieldCheck, MessageCircle, Sparkles, Camera, ClipboardCheck, CarFront, Paintbrush, Wrench, LifeBuoy, Check } from "lucide-react";
 import { Comparison } from "./components/Comparisons";
-import { EstimateCTA, DirectionsLink } from "./components/Shared";
+import { FAQ, EstimateCTA, DirectionsLink } from "./components/Shared";
 
 const services = [
   { n: "01", title: "Collision repair", text: "A clear path forward after an accident. Repair solutions for collision-damaged vehicles.", icon: CarFront, link: "/auto-body-repair", tag: "RESTORE YOUR CONFIDENCE" },
@@ -13,7 +13,7 @@ const services = [
   { n: "06", title: "Accident assistance", text: "Guidance with the next steps, damage information and repair inquiries.", icon: LifeBuoy, link: "/accident-assistance" },
 ];
 
-export const metadata=pageMetadata("","Auto Body Repair & Automotive Painting in Vaughan, ON","AUTO MAVEN provides collision repair, bumper repair, dent and scratch repair, and automotive painting in Vaughan. Open and accepting vehicles at 582 Rivermede Rd. Send photos or call (416) 786-8958 for an estimate.");
+export const metadata=pageMetadata("","AUTO MAVEN | Auto Body Shop & Collision Repair in Vaughan, ON","AUTO MAVEN is an active Vaughan auto body shop at 582 Rivermede Rd. Collision repair, auto painting, bumper, dent and scratch repair. Call 416-786-8958.");
 
 export default function Home() {
   return <>
@@ -23,7 +23,7 @@ export default function Home() {
           <div className="eyebrow"><span className="status-dot" /> AUTO BODY & PAINT SERVICES</div>
           <h1>Auto body repair<br />& <em>paint solutions.</em></h1>
           <h2>From Accident to Repair —<br className="desktop-break" /> We Handle It All.</h2>
-          <p>Collision damage, dents, scratches or worn paint? AUTO MAVEN provides auto body repair and automotive painting in Vaughan. Send photos to discuss your repair options.</p>
+          <p>Collision damage, dents, scratches or worn paint? AUTO MAVEN is an auto body shop in Vaughan, Ontario, providing collision repair, dent and scratch repair, bumper repair and automotive painting. Send photos for an estimate.</p>
           <p><strong>Open and currently accepting vehicles</strong> at 582 Rivermede Rd, Vaughan, ON L4K 2H5, Canada.</p><div style={{marginBottom:15}}><DirectionsLink className="text-link"/></div>
           <div className="button-row">
             <Link className="button gold" href="/estimate">Get an estimate <ArrowUpRight size={18} /></Link>
@@ -63,6 +63,9 @@ export default function Home() {
         <div className="mascot-frame"><img src="/images/auto-maven-mascot.jpg" width="1254" height="1254" alt="The official Auto Maven owl mascot holding car keys and a quality, value and trust checklist" loading="lazy"/><span className="mascot-caption">A WISE CHOICE FOR YOUR VEHICLE.</span></div>
         <div><span className="eyebrow">THE MINDSET BEHIND THE MAVEN</span><h2>Expertise starts<br />with <em>paying attention.</em></h2><p>A maven is someone who knows their craft. At AUTO MAVEN, that means listening carefully, explaining clearly and caring about every detail.</p><p>We provide auto body repair, collision repair and automotive painting in Vaughan, with clear estimates and communication from the first inquiry.</p><ul className="check-list"><li><Check size={16}/> Clear communication from the first conversation</li><li><Check size={16}/> Transparent, considered estimates</li><li><Check size={16}/> A customer-focused repair experience</li></ul><Link className="text-link" href="/about">Get to know Auto Maven <ArrowUpRight size={18}/></Link></div>
       </div>
+    </section>
+    <section className="section light">
+      <div className="container faq-layout"><div><span className="eyebrow">REPAIR INQUIRIES</span><h2>Frequently asked questions.</h2><p>Questions about our Vaughan auto body shop?</p><a className="text-link dark-link" href="tel:+14167868958">Call (416) 786-8958 <ArrowUpRight size={17}/></a></div><FAQ /></div>
     </section>
     <EstimateCTA />
   </>;
