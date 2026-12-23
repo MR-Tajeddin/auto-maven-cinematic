@@ -12,7 +12,7 @@ export default function Header(){
  useEffect(()=>{const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);setServicesOpen(false)}};window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey)},[]);
  return <>
   <a className="skip-link" href="#main">Skip to content</a>
-  <div className="announcement"><span className="status-dot"/> AUTO BODY & PAINT — NOW OPERATING <span className="announcement-divider">|</span><span className="announcement-extra"> Send photos for a repair estimate.</span><Link href="/contact">Get in touch <ArrowUpRight size={13}/></Link></div>
+  <div className="announcement"><span className="status-dot"/> VAUGHAN AUTO BODY & PAINT — OPEN <span className="announcement-divider">|</span><span className="announcement-extra"> Send photos for a repair estimate.</span><Link href="/contact">Get in touch <ArrowUpRight size={13}/></Link></div>
   <header className="site-header"><div className="container nav-wrap">
    <Link href="/" className="brand" aria-label="Auto Maven home"><img src="/images/auto-maven-logo.jpg" width="180" height="94" alt="AUTO MAVEN official owl logo"/><span className="brand-caption">AUTO BODY & PAINT</span></Link>
    <nav className={open?"main-nav is-open":"main-nav"} aria-label="Main navigation">
